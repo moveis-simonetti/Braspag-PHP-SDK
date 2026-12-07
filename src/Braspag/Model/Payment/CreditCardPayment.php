@@ -68,6 +68,11 @@ class CreditCardPayment extends Payment
      */
     protected $fraudAnalysis;
 
+    /**
+     * @var ExternalAuthentication|null
+     */
+    private $externalAuthentication;
+
     public function toArray()
     {
         return array_merge_recursive(parent::toArray(), [
@@ -79,7 +84,8 @@ class CreditCardPayment extends Payment
             'creditCard' => $this->getCreditCard()->toArray(),
             'softDescriptor' => $this->getSoftDescriptor(),
             'eci' => $this->getEci(),
-            'fraudAnalysis' => ($this->getFraudAnalysis()) ? $this->getFraudAnalysis()->toArray() : null
+            'fraudAnalysis' => ($this->getFraudAnalysis()) ? $this->getFraudAnalysis()->toArray() : null,
+            'externalAuthentication' => ($this->getExternalAuthentication()) ? $this->getExternalAuthentication()->toArray() : null,
         ]);
     }
 
@@ -242,6 +248,31 @@ class CreditCardPayment extends Payment
             throw new \InvalidArgumentException('Item must be a FraudAnalysis object.');
         } else if (is_array($fraudAnalysis)) {
             $this->fraudAnalysis = new FraudAnalysis($fraudAnalysis);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return ExternalAuthentication|null
+     */
+    public function getExternalAuthentication()
+    {
+        return $this->externalAuthentication;
+    }
+
+    /**
+     * @param ExternalAuthentication $externalAuthentication
+     * @return CreditCardPayment
+     */
+    public function setExternalAuthentication($externalAuthentication)
+    {
+        $this->externalAuthentication = $externalAuthentication;
+
+        if (is_object($externalAuthentication) && !($externalAuthentication instanceof ExternalAuthentication)) {
+            throw new \InvalidArgumentException('Item must be an ExternalAuthentication object.');
+        } else if (is_array($externalAuthentication)) {
+            $this->externalAuthentication = new ExternalAuthentication($externalAuthentication);
         }
 
         return $this;
