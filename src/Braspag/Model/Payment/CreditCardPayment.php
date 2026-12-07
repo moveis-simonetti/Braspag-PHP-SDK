@@ -85,7 +85,7 @@ class CreditCardPayment extends Payment
             'softDescriptor' => $this->getSoftDescriptor(),
             'eci' => $this->getEci(),
             'fraudAnalysis' => ($this->getFraudAnalysis()) ? $this->getFraudAnalysis()->toArray() : null,
-            'externalAuthentication' => ($this->getExternalAuthentication()) ? $this->getExternalAuthentication()->toArray() : null,
+            'externalAuthentication' => $this->getExternalAuthentication() ? $this->getExternalAuthentication()->toArray() : null,
         ]);
     }
 
